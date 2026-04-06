@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: order-inventory-control-tower
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret-key: ${JWT_SECRET:change-me-change-me-change-me-change-me}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+controltower:
+  sync:
+    threshold-minutes: ${SYNC_THRESHOLD_MINUTES:15}
+  adapters:
+    oci:
+      base-url: ${OCI_BASE_URL:http://localhost:8080/mock/oci}
+    kafka:
+      topic: ${KAFKA_TOPIC:inventory.sync}
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{correlationId}] %logger{36} - %msg%n"
